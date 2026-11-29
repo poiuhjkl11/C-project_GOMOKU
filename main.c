@@ -76,3 +76,31 @@ void omok_board(void)
     c();
 }
 
+void user_input(int input, int*x, int*y) //사용자 키보드 입력
+{
+    if(input ==72) // 키보드 상 입력
+    {
+        (*y)--;
+        if(*y<1)*y=1;
+        return y;
+
+    }
+    else if(input == 80) // 키보드 하 입력
+    {
+        (*y)++;
+        if(*y>19)*y=19;
+        return y;
+    }
+    else if(input == 75) // 키보드 좌 입력
+    {
+        (*x)-=2;  // 좌우 이동은 한 칸이 ┼이므로 2칸 이동
+        if(*x<1)*x=1;
+        return x;
+    }
+    else if(input == 77) // 좌우 이동은 한 칸이 ┼이므로 2칸 이동
+    {
+        (*x)+=2;
+        if(*x>19)*x=19;
+        return x;
+    }
+}
