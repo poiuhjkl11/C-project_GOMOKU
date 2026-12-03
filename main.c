@@ -76,36 +76,47 @@ void omok_board(void)
     c();
 }
 
+
 void user_input(int input, int*x, int*y) //사용자 키보드 입력
 {
     if(input ==72) // 키보드 상 입력
     {
         (*y)--;
-        if(*y<0)*y=0;
+        if(*y<0)
+        {
+            *y=0;
+        }
         
-
     }
     else if(input == 80) // 키보드 하 입력
     {
         (*y)++;
-        if(*y>18)*y=18;
-        
+        if(*y>18)
+        {
+            *y=18;
+        }
     }
     else if(input == 75) // 키보드 좌 입력
     {
         (*x)--;
-        if(*x<0)*x=0;
+        if(*x<0)
+        {
+            *x=0;
+        }
         
     }
     else if(input == 77) // 키보드 우 입력
     {
         (*x)++;
-        if(*x>18)*x=18;
+        if(*x>18)
+        {
+            *x=18;
+        }
         
     }
 }
 
-void locate_xy(int x, int y) //커서 위치 이동
+void gotoxy(int x, int y) //커서 위치 이동
 {
     COORD pos = { x, y };
     SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE), pos);
@@ -113,59 +124,56 @@ void locate_xy(int x, int y) //커서 위치 이동
 
 void stone_move(int stone)
 {
-    static int x = 15;  // 초기 위치 좌표
-    static int y = 10;
+    static int x = 9;  // 초기 위치 좌표
+    static int y = 9;
     int input;
-    locate_xy(x,y);
+    int occupied = 0;
+    
     while(1)
     {
-        retry:  //레이블 retry
-        input = _getch();
-        if(_kbhit()) // 키보드 입력이 있는 경우
+        system("cls");
+        omok_board();
+        if(occupied)
         {
-            locate_xy(x,y);
-            system("cls");
-            omok_board();
+            puts("이미 돌이 놓여져 있습니다");
+            puts("   다시 선택해주세요   ");
+            occupied = 0; 
+        }
+        
+        gotoxy(x*2,y);
+        if(stone == BLACK_STONE)
+        {
+            BLACK_PRINT;
+        }
+        else if(stone == WHITE_STONE)
+        {
+            WHITE_PRINT;
+        }
+        
+        gotoxy(x*2,y);
+        input = _getch();
+        if(input == 224)
+        {
             input = _getch();
             user_input(input, &x, &y);
-            locate_xy(x,y);
-            if(stone == BLACK_STONE)
-            {
-                BLACK_PRINT;
-            }
-            else if(stone == WHITE_STONE)
-            {
-                WHITE_PRINT;
-            }
         }
-        else if(_getch() == 32) // 스페이스바 입력할 때
+        else if(input == 32) // 스페이스바 입력할 때
         {
-            if(board[y-1][x/2] == BLACK_STONE || board[y-1][x/2] == WHITE_STONE)
+            if(board[y][x] == BLACK_STONE || board[y][x] == WHITE_STONE)
             {
-                system("cls");
-                omok_board();
-                puts("이미 돌이 놓여져 있습니다");
-                puts("   다시 선택해주세요   ");
-                goto retry;
+                occupied = 1; 
                 
             }
-
             else
             {
-                if(stone == BLACK_STONE)
-                {
-                    board[y-1][x/2] = BLACK_STONE;
-                }
-                else if(stone == WHITE_STONE)
-                {
-                    board[y-1][x/2] = WHITE_STONE;
-                }
+                board[y][x] = stone;
                 system("cls");
                 break;
             }
         }
     }
 }
+
 
 int win_black()  // 흑돌 승리 조건
 {
@@ -223,4 +231,15 @@ int win_white() // 백돌 승리 조건
         }
     }
     return 1;
+}
+
+
+
+
+int main(void)
+{
+    SetConsoleOutputCP(CP_UTF8);   // 한글/기호 깨짐 방지
+    omok_board();                  // 오목판 출력
+
+    return 0;
 }
