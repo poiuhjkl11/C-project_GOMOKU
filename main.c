@@ -10,6 +10,74 @@
 
 int board[19][19];   // 0: 빈칸, 1: 흑, 2: 백
 
+
+void title(void)
+{
+    puts("┌───────────────────────────────┐");
+    puts("│                               │");
+    puts("│          오목 게임            │");
+    puts("│                               │");
+    puts("├───────────────────────────────┤");
+    puts("│                               │");
+    puts("│          1. 게임 시작          │");
+    puts("│          2. 게임 규칙          │");
+    puts("│          3. 게임 종료          │");
+    puts("│                               │");
+    puts("└───────────────────────────────┘");
+}
+
+void rules(void)
+{
+    system("cls");
+    puts("┌──────────────────────────────────┐");
+    puts("│                                  │");
+    puts("│          게임 규칙               │");
+    puts("│                                 │");
+    puts("├──────────────────────────────────┤");
+    puts("│                                  │");
+    puts("│ 1. 흑돌과 백돌이 번갈아가며         │");
+    puts("│    바둑판에 돌을 놓습니다.        │");
+    puts("│ 2. 먼저 가로, 세로, 대각선으로    │");
+    puts("│    연속된 5개의 돌을 놓은         │");
+    puts("│    플레이어가 승리합니다.         │");
+    puts("│ 3. 이미 돌이 놓여진 칸에는        │");
+    puts("│    돌을 놓을 수 없습니다.         │");    
+    puts("│ 4. 방향키로 돌을 이동하고         │");
+    puts("│    스페이스바로 착수합니다.        │");
+    puts("│ 5. ESC를 누르면 대국이 종료됩니다. │");
+    puts("│                                  │");
+    puts("└──────────────────────────────────┘");
+    puts("");
+    puts("메인 메뉴로 돌아가려면 '0'을 입력하세요");
+
+}
+
+void after_game(void)
+{
+    puts("┌───────────────────────────────┐");
+    puts("│                               │");
+    puts("│          게임 종료            │");
+    puts("│                               │");
+    puts("├───────────────────────────────┤");
+    puts("│                               │");
+    puts("│          1. 다시 시작         │");
+    puts("│          2. 메인 메뉴         │");
+    puts("│          3. 게임 종료         │");
+    puts("│                               │");
+    puts("└───────────────────────────────┘");
+}
+
+void exit_game(void)
+{
+    system("cls");
+    puts("┌───────────────────────────────┐");
+    puts("│                               │");
+    puts("│          게임 종료            │");
+    puts("│                               │");   
+    puts("└───────────────────────────────┘");
+}
+
+
 void a(void)   // 1행
 {
     if (board[0][0] == 0) printf("┌ ");
@@ -122,7 +190,7 @@ void gotoxy(int x, int y) //커서 위치 이동
     SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE), pos);
 }
 
-void stone_move(int stone)
+int stone_move(int stone)
 {
     static int x = 9;  // 초기 위치 좌표
     static int y = 9;
@@ -133,6 +201,18 @@ void stone_move(int stone)
     {
         system("cls");
         omok_board();
+
+        if(stone == BLACK_STONE)
+        {
+            puts("흑돌 차례");
+        }
+        else if(stone == WHITE_STONE)
+        {
+            puts("백돌 차례");
+        }
+
+
+
         if(occupied)
         {
             puts("이미 돌이 놓여져 있습니다");
@@ -157,6 +237,14 @@ void stone_move(int stone)
             input = _getch();
             user_input(input, &x, &y);
         }
+
+        else if(input == 27) // ESC 입력할 때
+        {
+            
+            return 0;
+        }
+
+
         else if(input == 32) // 스페이스바 입력할 때
         {
             if(board[y][x] == BLACK_STONE || board[y][x] == WHITE_STONE)
@@ -168,7 +256,7 @@ void stone_move(int stone)
             {
                 board[y][x] = stone;
                 system("cls");
-                break;
+                return 1;
             }
         }
     }
@@ -238,8 +326,120 @@ int win_white() // 백돌 승리 조건
 
 int main(void)
 {
-    SetConsoleOutputCP(CP_UTF8);   // 한글/기호 깨짐 방지
-    omok_board();                  // 오목판 출력
 
-    return 0;
-}
+    char input_key;
+    int i,j;
+    int count;
+    HANDLE out = GetStdHandle(STD_OUTPUT_HANDLE);
+    DWORD mode = 0;
+
+
+    SetConsoleOutputCP(CP_UTF8);   // 한글/기호 깨짐 방지
+    GetConsoleMode(out, &mode);
+    SetConsoleMode(out,mode
+                    | ENABLE_PROCESSED_OUTPUT
+                    |ENABLE_WRAP_AT_EOL_OUTPUT);
+    
+    while(1)
+    {
+        start:
+        system("cls");
+        title();
+        input_key = _getch();
+
+        if(input_key == '1')
+        {
+            game:
+            for(i=0;i<19;i++)
+            {
+                for(j=0;j<19;j++)
+                {
+                    board[i][j] = 0;
+                }
+            }
+            count = 0;
+
+            while(1)
+            {
+                if(stone_move(BLACK_STONE) == 0)
+                {
+                    system("cls");
+                    goto after_game;
+                }
+
+                if(win_black() == 0)
+                {
+                    break;
+                }
+                
+                count ++;
+
+                if(count == 361)
+                {
+                    omok_board();
+                    puts("무승부");
+                    break;
+                }
+
+                if(stone_move(WHITE_STONE) == 0)
+                {
+                    system("cls");
+                    goto after_game;
+                }
+
+                if(win_white() == 0)
+                {
+                    break;
+                }
+
+                count ++;
+            
+            }
+
+            after_game:
+            
+            after_game();
+            
+            while(1)
+            {
+                input_key = _getch();
+                if(input_key == '1')
+                {
+                    goto game;
+                }
+                else if(input_key == '2')
+                {
+                    goto start;
+                }
+                else if(input_key == '3')
+                {
+                    exit_game();
+                    return 0;
+                }
+            }
+        }
+
+
+        else if(input_key == '2')
+        {
+            rules();
+            while(1)
+            {
+                input_key = _getch();
+                if(input_key == '0')
+                {
+                    goto start;
+                }
+            }
+        }
+        
+        else if(input_key == '3')
+        {
+            exit_game();
+            return 0;
+        }      
+    }
+}            
+
+
+        
