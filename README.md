@@ -29,6 +29,23 @@ gcc main.c -o main.exe
 .\main.exe
 ```
 
+## 실행 화면
+<img width="378" height="278" alt="image" src="https://github.com/user-attachments/assets/f7989706-3c0e-4786-b210-4c20aa4526e9" />
+
+[게임 화면]
+<img width="414" height="520" alt="image" src="https://github.com/user-attachments/assets/e03450ab-b3f5-42ab-99e2-cbd29a365ab1" />
+
+[규칙 화면]
+<img width="450" height="512" alt="image" src="https://github.com/user-attachments/assets/81d0e12e-6329-4e17-98fa-844b93050dd9" />
+
+[종료 화면]
+<img width="386" height="118" alt="image" src="https://github.com/user-attachments/assets/0b050271-b32a-469c-b15d-d2a58ca008fe" />
+
+[승리 화면]
+<img width="416" height="702" alt="image" src="https://github.com/user-attachments/assets/bb3c0b24-6e20-48c4-a645-1db2eb4a4736" />
+
+
+
 ## 문서
 - [계획서](docs/프로젝트%20계획서.pdf)
 - [진행과정 1](docs/프로젝트%20진행과정_1.pdf)
