@@ -4,14 +4,14 @@
 #include <conio.h>
 
 #define BLACK_STONE 1
-#define WHITE_STONE 2
-#define BLACK_PRINT printf("● ")
-#define WHITE_PRINT printf("○ ")
+#define WHITE_STONE 2 
+#define BLACK_PRINT printf("● ") // 흑돌
+#define WHITE_PRINT printf("○ ") // 백돌
 
-int board[19][19];   // 0: 빈칸, 1: 흑, 2: 백
+int board[19][19];  // 바둑판 배열
 
 
-void title(void)
+void title(void) // 시작 화면
 {
     puts("┌───────────────────────────────┐");
     puts("│                               │");
@@ -26,7 +26,7 @@ void title(void)
     puts("└───────────────────────────────┘");
 }
 
-void rules(void)
+void rules(void) // 게임 규칙
 {
     system("cls");
     puts("┌────────────────────────────────────┐");
@@ -52,7 +52,7 @@ void rules(void)
 
 }
 
-void after_game(void)
+void after_game(void) // 게임 종료 후
 {
     puts("┌───────────────────────────────┐");
     puts("│                               │");
@@ -67,7 +67,7 @@ void after_game(void)
     puts("└───────────────────────────────┘");
 }
 
-void exit_game(void)
+void exit_game(void) // 3번을 눌렀을 때
 {
     system("cls");
     puts("┌───────────────────────────────┐");
@@ -78,7 +78,7 @@ void exit_game(void)
 }
 
 
-void a(void)   // 1행
+void a(void)   // 바둑판 1행
 {
     if (board[0][0] == 0) printf("┌ ");
     else if (board[0][0] == BLACK_STONE) BLACK_PRINT;
@@ -97,7 +97,7 @@ void a(void)   // 1행
     printf("\n");
 }
 
-void b(void)   // 2행 ~ 18행
+void b(void)   // 바둑판 2행 ~ 18행 
 {
     for (int r = 1; r < 18; r++) {
         if (board[r][0] == 0) printf("├ ");
@@ -118,7 +118,7 @@ void b(void)   // 2행 ~ 18행
     }
 }
 
-void c(void)   // 19행
+void c(void)   // 바둑판 19행
 {
     if (board[18][0] == 0) printf("└ ");
     else if (board[18][0] == BLACK_STONE) BLACK_PRINT;
@@ -137,7 +137,7 @@ void c(void)   // 19행
     printf("\n");
 }
 
-void omok_board(void)
+void omok_board(void) // 바둑판 출력
 {
     a();
     b();
@@ -213,7 +213,7 @@ int stone_move(int stone)
 
 
 
-        if(occupied)
+        if(occupied) // 이미 놓여진 위치에 돌을 놓으려고 할 때
         {
             puts("이미 돌이 놓여져 있습니다");
             puts("   다시 선택해주세요   ");
@@ -221,18 +221,19 @@ int stone_move(int stone)
         }
         
         gotoxy(x*2,y);
-        if(stone == BLACK_STONE)
+        if(stone == BLACK_STONE) // 임시적으로 돌을 놓을 위치 출력 ( 흑돌 )
         {
             BLACK_PRINT;
         }
-        else if(stone == WHITE_STONE)
+        else if(stone == WHITE_STONE) // 임시적으로 돌을 놓을 위치 출력 ( 백돌 )
         {
             WHITE_PRINT;
         }
         
-        gotoxy(x*2,y);
-        input = _getch();
-        if(input == 224)
+        gotoxy(x*2,y); // 커서 위치 이동
+        input = _getch(); // 키보드 입력 대기
+
+        if(input == 224) // 방향키 입력할 때
         {
             input = _getch();
             user_input(input, &x, &y);
@@ -267,24 +268,24 @@ int win_black()  // 흑돌 승리 조건
 {
     for(int i=0;i<19;i++){
         for(int j=0;j<19;j++){
-            if(j+4<19 &&board[i][j] == BLACK_STONE && board[i][j+1] == BLACK_STONE && board[i][j+2] == BLACK_STONE && board[i][j+3] == BLACK_STONE && board[i][j+4] == BLACK_STONE){
-                omok_board();
-                puts("흑돌 승리");
+            if(j+4<19 &&board[i][j] == BLACK_STONE && board[i][j+1] == BLACK_STONE && board[i][j+2] == BLACK_STONE && board[i][j+3] == BLACK_STONE && board[i][j+4] == BLACK_STONE){ 
+                omok_board();  
+                puts("흑돌 승리"); // 가로 5개 탐색
                 return 0;
             }
             else if(i+4<19 &&board[i][j] == BLACK_STONE && board[i+1][j] == BLACK_STONE && board[i+2][j] == BLACK_STONE && board[i+3][j] == BLACK_STONE && board[i+4][j] == BLACK_STONE){
                 omok_board();
-                puts("흑돌 승리");
+                puts("흑돌 승리"); // 세로 5개 탐색
                 return 0;
             }
-            else if(i+4<19 && j+4<19 && board[i][j] == BLACK_STONE && board[i+1][j+1] == BLACK_STONE && board[i+2][j+2] == BLACK_STONE && board[i+3][j+3] == BLACK_STONE && board[i+4][j+4] == BLACK_STONE){
+            else if(i+4<19 && j+4<19 && board[i][j] == BLACK_STONE && board[i+1][j+1] == BLACK_STONE && board[i+2][j+2] == BLACK_STONE && board[i+3][j+3] == BLACK_STONE && board[i+4][j+4] == BLACK_STONE){ 
                 omok_board();
-                puts("흑돌 승리");
+                puts("흑돌 승리"); // y=x방향의 대각선 5개 탐색
                 return 0;
             }
             else if(i-4>=0 && j+4<19 && board[i][j] == BLACK_STONE && board[i-1][j+1] == BLACK_STONE && board[i-2][j+2] == BLACK_STONE && board[i-3][j+3] == BLACK_STONE && board[i-4][j+4] == BLACK_STONE){
                 omok_board();
-                puts("흑돌 승리");
+                puts("흑돌 승리"); // y=-x방향의 대각선 5개 탐색
                 return 0;
             }
         }
@@ -298,22 +299,22 @@ int win_white() // 백돌 승리 조건
         for(int j=0;j<19;j++){
             if(j+4<19 && board[i][j] == WHITE_STONE && board[i][j+1] == WHITE_STONE && board[i][j+2] == WHITE_STONE && board[i][j+3] == WHITE_STONE && board[i][j+4] == WHITE_STONE){
                 omok_board();
-                puts("백돌 승리");
+                puts("백돌 승리"); // 가로 5개 탐색
                 return 0;
             }
             else if(i+4<19 && board[i][j] == WHITE_STONE && board[i+1][j] == WHITE_STONE && board[i+2][j] == WHITE_STONE && board[i+3][j] == WHITE_STONE && board[i+4][j] == WHITE_STONE){
                 omok_board();
-                puts("백돌 승리");
+                puts("백돌 승리"); // 세로 5개 탐색
                 return 0;
             }
             else if(i+4<19 && j+4<19 && board[i][j] == WHITE_STONE && board[i+1][j+1] == WHITE_STONE && board[i+2][j+2] == WHITE_STONE && board[i+3][j+3] == WHITE_STONE && board[i+4][j+4] == WHITE_STONE){
                 omok_board();
-                puts("백돌 승리");
+                puts("백돌 승리"); // y=x방향의 대각선 5개 탐색
                 return 0;
             }
             else if(i-4>=0 && j+4<19 && board[i][j] == WHITE_STONE && board[i-1][j+1] == WHITE_STONE && board[i-2][j+2] == WHITE_STONE && board[i-3][j+3] == WHITE_STONE && board[i-4][j+4] == WHITE_STONE){
                 omok_board();
-                puts("백돌 승리");
+                puts("백돌 승리"); // y=-x방향의 대각선 5개 탐색
                 return 0;
             }
         }
@@ -330,7 +331,7 @@ int main(void)
     char input_key;
     int i,j;
     int count;
-    HANDLE out = GetStdHandle(STD_OUTPUT_HANDLE);
+    HANDLE out = GetStdHandle(STD_OUTPUT_HANDLE); // 콘솔 출력 핸들
     DWORD mode = 0;
 
 
@@ -347,7 +348,7 @@ int main(void)
         title();
         input_key = _getch();
 
-        if(input_key == '1')
+        if(input_key == '1') // 게임 시작
         {
             game:
             for(i=0;i<19;i++)
@@ -361,7 +362,7 @@ int main(void)
 
             while(1)
             {
-                if(stone_move(BLACK_STONE) == 0)
+                if(stone_move(BLACK_STONE) == 0) 
                 {
                     system("cls");
                     goto after_game;
@@ -374,7 +375,7 @@ int main(void)
                 
                 count ++;
 
-                if(count == 361)
+                if(count == 361) // 바둑돌의 전체 칸을 다 채우면 무승부 처리
                 {
                     omok_board();
                     puts("무승부");
