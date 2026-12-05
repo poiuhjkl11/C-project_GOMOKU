@@ -1,1 +1,5 @@
 *.exe
+*.docx
+~$*
+docs/*.md
+docs/*.svg
